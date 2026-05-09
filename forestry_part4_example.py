@@ -13,6 +13,12 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, classification_report
 from statsmodels.tsa.arima.model import ARIMA
 
+import logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 np.random.seed(42)
 plt.rcParams.update({'font.family': 'serif','axes.spines.top': False,'axes.spines.right': False,'axes.linewidth': 0.8})
 
@@ -23,12 +29,30 @@ def save_fig(path: str):
 class Config:
     csv_path: str = "forest_data.csv"
     time_col: str = "date"
+
+def load_config(config_path=None) -> 'Config':
+    """Build Config from config.yaml, falling back to dataclass defaults."""
+    if config_path is None:
+        config_path = Path(__file__).parent / 'config.yaml'
+    if not config_path.exists():
+        return Config()
+    with open(config_path) as _f:
+        import yaml as _yaml
+        raw = _yaml.safe_load(_f) or {}
+    _d = raw.get('data', {})
+    _m = raw.get('model', {})
+    _o = raw.get('output', {})
+    return Config(
+        csv_path=_d.get('input_file', 'forest_data.csv'),
+        time_col=_m.get('time_col', 'date'),
+    )
+
     
 def load_data(cfg: Config) -> pd.DataFrame:
     """Load forestry time series data"""
     p = Path(cfg.csv_path)
     if not p.exists():
-        print("NOTE: Using synthetic data (forest_data.csv not found)")
+        logger.info("NOTE: Using synthetic data (forest_data.csv not found)")
         dates = pd.date_range('2020-01-01', '2024-12-31', freq='D')
         df = pd.DataFrame({
             'date': dates,
@@ -85,8 +109,8 @@ def predict_fire_risk(df: pd.DataFrame):
     y_pred = model.predict(X_test)
     
     accuracy = accuracy_score(y_test, y_pred)
-    print(f'\nFire Risk Prediction Accuracy: {accuracy:.2f}')
-    print(classification_report(y_test, y_pred))
+    logger.info(f'\nFire Risk Prediction Accuracy: {accuracy:.2f}')
+    logger.info(classification_report(y_test, y_pred))
     
     importances = model.feature_importances_
     features = ['temperature', 'humidity', 'wind_speed']
@@ -98,17 +122,17 @@ def predict_fire_risk(df: pd.DataFrame):
     save_fig('forestry_fire_risk_features.png')
 
 def main():
-    cfg = Config()
+    cfg = load_config()
     df = load_data(cfg)
     
-    print(f"\nRecords: {len(df)}")
-    print(f"Date range: {df['date'].min().date()} to {df['date'].max().date()}")
+    logger.info(f"\nRecords: {len(df)}")
+    logger.info(f"Date range: {df['date'].min().date()} to {df['date'].max().date()}")
     
     plot_tree_growth(df)
     forecast_biomass(df)
     predict_fire_risk(df)
     
-    print('\nOutputs: forestry_tree_growth.png, forestry_biomass_forecast.png, forestry_fire_risk_features.png\n')
+    logger.info('\nOutputs: forestry_tree_growth.png, forestry_biomass_forecast.png, forestry_fire_risk_features.png\n')
 
 if __name__ == "__main__":
     main()

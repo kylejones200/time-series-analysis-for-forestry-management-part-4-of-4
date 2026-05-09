@@ -1,0 +1,16 @@
+data:
+  seed: 42
+  test_size: 0.2
+  freq: D
+  input_file: forest_data.csv
+model:
+  n_estimators: 100
+  time_col: date
+output:
+  figures_dir: images
+  figure_format: png
+  figure_dpi: 100
+  font_family: serif
+  figsize:
+  - 12
+  - 6
