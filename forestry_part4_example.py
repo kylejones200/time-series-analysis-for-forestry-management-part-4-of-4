@@ -69,16 +69,17 @@ def load_data(cfg: Config) -> pd.DataFrame:
     df[cfg.time_col] = pd.to_datetime(df[cfg.time_col])
     return df.sort_values(cfg.time_col).reset_index(drop=True)
 
-def plot_tree_growth(df: pd.DataFrame):
+def plot_tree_growth(df: pd.DataFrame, plot: bool = False):
     """Visualize tree growth over time"""
-    plt.figure(figsize=(12, 6))
-    plt.plot(df['date'], df['tree_growth'])
-    plt.title('Tree Growth Over Time')
-    plt.xlabel('Year')
-    plt.ylabel('Growth (cm)')
-    save_fig('forestry_tree_growth.png')
+    if plot:
+        plt.figure(figsize=(12, 6))
+        plt.plot(df['date'], df['tree_growth'])
+        plt.title('Tree Growth Over Time')
+        plt.xlabel('Year')
+        plt.ylabel('Growth (cm)')
+        save_fig('forestry_tree_growth.png')
 
-def forecast_biomass(df: pd.DataFrame):
+def forecast_biomass(df: pd.DataFrame, plot: bool = False):
     """ARIMA forecast for forest biomass"""
     train_size = int(len(df) * 0.8)
     train = df['biomass'].iloc[:train_size]
@@ -87,17 +88,18 @@ def forecast_biomass(df: pd.DataFrame):
     model = ARIMA(train, order=(1,1,1)).fit()
     forecast = model.forecast(steps=len(test))
     
-    plt.figure(figsize=(12, 6))
-    plt.plot(df['date'].iloc[:train_size], train, label='Train')
-    plt.plot(df['date'].iloc[train_size:], test, label='Actual', color='green')
-    plt.plot(df['date'].iloc[train_size:], forecast, label='Forecast', linestyle='--', color='red')
-    plt.title('Forest Biomass Forecasting')
-    plt.xlabel('Date')
-    plt.ylabel('Biomass')
-    plt.legend()
-    save_fig('forestry_biomass_forecast.png')
+    if plot:
+        plt.figure(figsize=(12, 6))
+        plt.plot(df['date'].iloc[:train_size], train, label='Train')
+        plt.plot(df['date'].iloc[train_size:], test, label='Actual', color='green')
+        plt.plot(df['date'].iloc[train_size:], forecast, label='Forecast', linestyle='--', color='red')
+        plt.title('Forest Biomass Forecasting')
+        plt.xlabel('Date')
+        plt.ylabel('Biomass')
+        plt.legend()
+        save_fig('forestry_biomass_forecast.png')
 
-def predict_fire_risk(df: pd.DataFrame):
+def predict_fire_risk(df: pd.DataFrame, plot: bool = False):
     """Random Forest classifier for fire risk"""
     X = df[['temperature', 'humidity', 'wind_speed']]
     y = df['fire_risk']
@@ -115,11 +117,12 @@ def predict_fire_risk(df: pd.DataFrame):
     importances = model.feature_importances_
     features = ['temperature', 'humidity', 'wind_speed']
     
-    plt.figure(figsize=(8, 6))
-    plt.barh(features, importances)
-    plt.xlabel('Importance')
-    plt.title('Feature Importance for Fire Risk')
-    save_fig('forestry_fire_risk_features.png')
+    if plot:
+        plt.figure(figsize=(8, 6))
+        plt.barh(features, importances)
+        plt.xlabel('Importance')
+        plt.title('Feature Importance for Fire Risk')
+        save_fig('forestry_fire_risk_features.png')
 
 def main():
     cfg = load_config()
