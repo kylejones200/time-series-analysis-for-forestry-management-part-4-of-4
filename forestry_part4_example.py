@@ -3,6 +3,7 @@ Time Series Analysis for Forestry Management (Part 4 of 4)
 Building a pipeline for forestry time series analysis
 """
 
+import signalplot
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -20,10 +21,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 np.random.seed(42)
-plt.rcParams.update({'font.family': 'serif','axes.spines.top': False,'axes.spines.right': False,'axes.linewidth': 0.8})
+signalplot.apply(font_family='serif')
 
-def save_fig(path: str):
-    plt.tight_layout(); plt.savefig(path, bbox_inches='tight'); plt.close()
 
 @dataclass
 class Config:
@@ -77,7 +76,7 @@ def plot_tree_growth(df: pd.DataFrame, plot: bool = False):
         plt.title('Tree Growth Over Time')
         plt.xlabel('Year')
         plt.ylabel('Growth (cm)')
-        save_fig('forestry_tree_growth.png')
+        signalplot.save('forestry_tree_growth.png')
 
 def forecast_biomass(df: pd.DataFrame, plot: bool = False):
     """ARIMA forecast for forest biomass"""
@@ -97,7 +96,7 @@ def forecast_biomass(df: pd.DataFrame, plot: bool = False):
         plt.xlabel('Date')
         plt.ylabel('Biomass')
         plt.legend()
-        save_fig('forestry_biomass_forecast.png')
+        signalplot.save('forestry_biomass_forecast.png')
 
 def predict_fire_risk(df: pd.DataFrame, plot: bool = False):
     """Random Forest classifier for fire risk"""
@@ -122,7 +121,7 @@ def predict_fire_risk(df: pd.DataFrame, plot: bool = False):
         plt.barh(features, importances)
         plt.xlabel('Importance')
         plt.title('Feature Importance for Fire Risk')
-        save_fig('forestry_fire_risk_features.png')
+        signalplot.save('forestry_fire_risk_features.png')
 
 def main():
     cfg = load_config()
