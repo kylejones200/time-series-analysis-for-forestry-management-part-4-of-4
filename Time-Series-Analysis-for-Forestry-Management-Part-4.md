@@ -1,6 +1,6 @@
 # Time Series Analysis for Forestry Management (Part 4 of 4): Building Production Pipelines
 
-**Companion Code**: `forestry_part4_example.py`
+Companion Code: `forestry_part4_example.py`
 
 ## Introduction
 
@@ -14,12 +14,12 @@ A data pipeline automates the flow of data from collection → preprocessing →
 
 ### Key Components
 
-1. **Data Ingestion**: Collect data from satellites, sensors, databases
-2. **Data Preprocessing**: Clean, transform, and validate data
-3. **Feature Engineering**: Create predictive features
-4. **Model Training**: Build and update forecasting models
-5. **Deployment**: Serve predictions via APIs or dashboards
-6. **Monitoring**: Track model performance and data quality
+1. Data Ingestion: Collect data from satellites, sensors, databases
+2. Data Preprocessing: Clean, transform, and validate data
+3. Feature Engineering: Create predictive features
+4. Model Training: Build and update forecasting models
+5. Deployment: Serve predictions via APIs or dashboards
+6. Monitoring: Track model performance and data quality
 
 ### Example Pipeline Architecture
 
@@ -39,17 +39,17 @@ A data pipeline automates the flow of data from collection → preprocessing →
 
 ### Why Automate?
 
-- **Consistency**: Ensure reproducible results
-- **Efficiency**: Save time on repetitive tasks
-- **Scalability**: Handle growing data volumes
-- **Timeliness**: Deliver real-time insights
+- Consistency: Ensure reproducible results
+- Efficiency: Save time on repetitive tasks
+- Scalability: Handle growing data volumes
+- Timeliness: Deliver real-time insights
 
 ### Tools for Automation
 
-- **Airflow**: Workflow orchestration
-- **Prefect**: Modern data pipeline framework
-- **Cron Jobs**: Schedule Python scripts
-- **GitHub Actions**: CI/CD for data pipelines
+- Airflow: Workflow orchestration
+- Prefect: Modern data pipeline framework
+- Cron Jobs: Schedule Python scripts
+- GitHub Actions: CI/CD for data pipelines
 
 ### Example: Automated Daily Fire Risk Assessment
 
@@ -86,15 +86,15 @@ task1 >> task2 >> task3
 
 ### Cloud Platforms
 
-- **AWS**: S3 (storage), EC2 (compute), SageMaker (ML)
-- **Google Cloud**: BigQuery (data warehouse), Vertex AI (ML)
-- **Azure**: Azure ML, Azure Data Lake
+- AWS: S3 (storage), EC2 (compute), SageMaker (ML)
+- Google Cloud: BigQuery (data warehouse), Vertex AI (ML)
+- Azure: Azure ML, Azure Data Lake
 
 ### Deployment Options
 
-1. **Batch Predictions**: Run models on schedule (e.g., daily forecasts)
-2. **Real-Time APIs**: Serve predictions via REST endpoints
-3. **Dashboards**: Interactive visualizations (Plotly Dash, Streamlit)
+1. Batch Predictions: Run models on schedule (e.g., daily forecasts)
+2. Real-Time APIs: Serve predictions via REST endpoints
+3. Dashboards: Interactive visualizations (Plotly Dash, Streamlit)
 
 ### Example: Deploy Fire Risk Model as API
 
@@ -129,38 +129,38 @@ if __name__ == '__main__':
 
 ### Data Processing
 
-- **Pandas**: Data manipulation
-- **Polars**: Fast DataFrame operations
-- **Dask**: Parallel computing for large datasets
+- Pandas: Data manipulation
+- Polars: Fast DataFrame operations
+- Dask: Parallel computing for large datasets
 
 ### Time Series Analysis
 
-- **statsmodels**: ARIMA, SARIMAX, STL decomposition
-- **Prophet**: Automated forecasting
-- **sktime**: Machine learning for time series
+- statsmodels: ARIMA, SARIMAX, STL decomposition
+- Prophet: Automated forecasting
+- sktime: Machine learning for time series
 
 ### Machine Learning
 
-- **scikit-learn**: Random forests, classification, clustering
-- **XGBoost**: Gradient boosting
-- **LightGBM**: Fast gradient boosting
+- scikit-learn: Random forests, classification, clustering
+- XGBoost: Gradient boosting
+- LightGBM: Fast gradient boosting
 
 ### Deep Learning
 
-- **TensorFlow/Keras**: Neural networks
-- **PyTorch**: Deep learning framework
+- TensorFlow/Keras: Neural networks
+- PyTorch: Deep learning framework
 
 ### Geospatial Analysis
 
-- **GeoPandas**: Spatial data manipulation
-- **Rasterio**: Raster data processing
-- **Folium**: Interactive maps
+- GeoPandas: Spatial data manipulation
+- Rasterio: Raster data processing
+- Folium: Interactive maps
 
 ### Visualization
 
-- **Matplotlib/Seaborn**: Static plots
-- **Plotly**: Interactive visualizations
-- **Dash**: Web dashboards
+- Matplotlib/Seaborn: Static plots
+- Plotly: Interactive visualizations
+- Dash: Web dashboards
 
 ## 5. Working Example
 
@@ -172,12 +172,12 @@ See `forestry_part4_example.py` for a complete working pipeline that includes:
 4. ✓ Machine learning (fire risk classification)
 5. ✓ Feature importance analysis
 
-**To run**:
+To run:
 ```bash
 python forestry_part4_example.py
 ```
 
-**Output**:
+Output:
 - `forestry_tree_growth.png`: Tree growth trends
 - `forestry_biomass_forecast.png`: Biomass forecasting
 - `forestry_fire_risk_features.png`: Feature importance
@@ -258,10 +258,10 @@ Leverage time series for:
 ## Conclusion
 
 Building production forestry time series pipelines requires:
-- **Robust data pipelines** for automated workflows
-- **Cloud deployment** for scalability
-- **Open-source tools** for accessible analytics
-- **Ethical practices** for responsible AI
+- Robust data pipelines for automated workflows
+- Cloud deployment for scalability
+- Open-source tools for accessible analytics
+- Ethical practices for responsible AI
 
 By combining these elements, organizations can build sustainable, impactful forestry management systems.
 
@@ -284,5 +284,5 @@ By combining these elements, organizations can build sustainable, impactful fore
 - MLOps: https://ml-ops.org/
 - Environmental Data Science: https://www.earthdatascience.org/
 
-**See `forestry_part4_example.py` for complete working code!**
+See `forestry_part4_example.py` for complete working code!
 
