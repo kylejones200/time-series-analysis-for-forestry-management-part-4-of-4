@@ -20,7 +20,6 @@ logging.basicConfig(
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
-np.random.seed(42)
 signalplot.apply(font_family='serif')
 
 
@@ -124,6 +123,7 @@ def predict_fire_risk(df: pd.DataFrame, plot: bool = False):
         signalplot.save('forestry_fire_risk_features.png')
 
 def main():
+    np.random.seed(42)
     cfg = load_config()
     df = load_data(cfg)
     
