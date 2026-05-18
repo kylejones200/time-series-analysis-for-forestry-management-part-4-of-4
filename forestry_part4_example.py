@@ -16,9 +16,7 @@ from sklearn.metrics import accuracy_score, classification_report
 from sklearn.model_selection import train_test_split
 from statsmodels.tsa.arima.model import ARIMA
 
-logging.basicConfig(
-    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
-)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 signalplot.apply(font_family="serif")
 
@@ -94,10 +92,8 @@ def forecast_biomass(df: pd.DataFrame, plot: bool = False):
     train_size = int(len(df) * 0.8)
     train = df["biomass"].iloc[:train_size]
     test = df["biomass"].iloc[train_size:]
-
     model = ARIMA(train, order=(1, 1, 1)).fit()
     forecast = model.forecast(steps=len(test))
-
     if plot:
         plt.figure(figsize=(12, 6))
         plt.plot(df["date"].iloc[:train_size], train, label="Train")
@@ -120,22 +116,15 @@ def predict_fire_risk(df: pd.DataFrame, plot: bool = False):
     """Random Forest classifier for fire risk"""
     X = df[["temperature", "humidity", "wind_speed"]]
     y = df["fire_risk"]
-
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42
-    )
-
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
     model = RandomForestClassifier(n_estimators=100, random_state=42)
     model.fit(X_train, y_train)
     y_pred = model.predict(X_test)
-
     accuracy = accuracy_score(y_test, y_pred)
     logger.info(f"\nFire Risk Prediction Accuracy: {accuracy:.2f}")
     logger.info(classification_report(y_test, y_pred))
-
     importances = model.feature_importances_
     features = ["temperature", "humidity", "wind_speed"]
-
     if plot:
         plt.figure(figsize=(8, 6))
         plt.barh(features, importances)
@@ -148,14 +137,11 @@ def main():
     np.random.seed(42)
     cfg = load_config()
     df = load_data(cfg)
-
     logger.info(f"\nRecords: {len(df)}")
     logger.info(f"Date range: {df['date'].min().date()} to {df['date'].max().date()}")
-
     plot_tree_growth(df)
     forecast_biomass(df)
     predict_fire_risk(df)
-
     logger.info(
         "\nOutputs: forestry_tree_growth.png, forestry_biomass_forecast.png, forestry_fire_risk_features.png\n"
     )
