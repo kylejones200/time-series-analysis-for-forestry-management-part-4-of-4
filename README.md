@@ -11,14 +11,7 @@ Developing a robust forestry time series pipeline starts with data collection. F
 
 Automating forestry time series workflows is crucial for scalability and efficiency. This involves:
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Disclaimer
 
