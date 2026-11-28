@@ -10,15 +10,15 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report
 from sklearn.model_selection import train_test_split
 from statsmodels.tsa.arima.model import ARIMA
 
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
-signalplot.apply(font_family="serif")
 
 
 @dataclass
@@ -84,7 +84,7 @@ def plot_tree_growth(df: pd.DataFrame, plot: bool = False):
         plt.title("Tree Growth Over Time")
         plt.xlabel("Year")
         plt.ylabel("Growth (cm)")
-        signalplot.save("forestry_tree_growth.png")
+        plt.savefig("forestry_tree_growth.png")
 
 
 def forecast_biomass(df: pd.DataFrame, plot: bool = False):
@@ -109,7 +109,7 @@ def forecast_biomass(df: pd.DataFrame, plot: bool = False):
         plt.xlabel("Date")
         plt.ylabel("Biomass")
         plt.legend()
-        signalplot.save("forestry_biomass_forecast.png")
+        plt.savefig("forestry_biomass_forecast.png")
 
 
 def predict_fire_risk(df: pd.DataFrame, plot: bool = False):
@@ -130,7 +130,7 @@ def predict_fire_risk(df: pd.DataFrame, plot: bool = False):
         plt.barh(features, importances)
         plt.xlabel("Importance")
         plt.title("Feature Importance for Fire Risk")
-        signalplot.save("forestry_fire_risk_features.png")
+        plt.savefig("forestry_fire_risk_features.png")
 
 
 def main():
